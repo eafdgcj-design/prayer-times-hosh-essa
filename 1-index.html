@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مواقيت الصلاة — حوش عيسى</title>
+<meta name="description" content="مواقيت الصلاة اليوم في حوش عيسى، البحيرة، مصر — بطريقة الهيئة المصرية العامة للمساحة">
+<meta name="theme-color" content="#0a1b2b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png" type="image/png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="مواقيت الصلاة">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-900:#07141f;
+    --navy-800:#0a1b2b;
+    --navy-700:#0f2637;
+    --turq:#2ec4b6;
+    --turq-soft:#7fe3d9;
+    --gold:#f2c14e;
+    --ink:#eaf4f4;
+    --muted:#9db4bd;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    min-height:100vh;
+    font-family:"Cairo",-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(120% 80% at 85% -10%, rgba(46,196,182,.20), transparent 60%),
+      radial-gradient(90% 60% at 0% 110%, rgba(46,196,182,.10), transparent 60%),
+      linear-gradient(180deg,var(--navy-900) 0%,var(--navy-800) 45%,#081722 100%);
+    background-attachment:fixed;
+    padding:calc(18px + env(safe-area-inset-top)) 16px calc(22px + env(safe-area-inset-bottom));
+  }
+  .wrap{max-width:480px;margin:0 auto}
+
+  header{text-align:center;margin-bottom:16px}
+  .loc{
+    display:inline-block;
+    font-size:13px;
+    font-weight:600;
+    color:var(--turq-soft);
+    background:rgba(46,196,182,.10);
+    border:1px solid rgba(46,196,182,.28);
+    border-radius:999px;
+    padding:5px 14px;
+    letter-spacing:.2px;
+  }
+  h1{
+    font-size:26px;
+    font-weight:800;
+    margin:10px 0 6px;
+    letter-spacing:-.3px;
+  }
+  .dates{font-size:13px;color:var(--muted);line-height:1.7}
+  .dates .hijri{color:var(--turq-soft);font-weight:600}
+
+  .next-card{
+    position:relative;
+    margin:18px 0 16px;
+    padding:18px 18px 16px;
+    border-radius:22px;
+    text-align:center;
+    background:linear-gradient(160deg,rgba(46,196,182,.18),rgba(46,196,182,.04) 60%,rgba(255,255,255,.02));
+    border:1px solid rgba(46,196,182,.35);
+    box-shadow:0 14px 34px -18px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.06);
+    overflow:hidden;
+  }
+  .next-card::after{
+    content:"";position:absolute;inset:auto -30% -60% -30%;height:120px;
+    background:radial-gradient(closest-side,rgba(46,196,182,.25),transparent);
+    pointer-events:none;
+  }
+  .next-label{font-size:12px;font-weight:600;color:var(--muted);letter-spacing:1px}
+  .next-name{font-size:30px;font-weight:800;margin:4px 0 0;color:#fff}
+  .next-time{
+    font-size:40px;font-weight:800;line-height:1.1;
+    color:var(--turq-soft);
+    font-variant-numeric:tabular-nums;
+    direction:ltr;
+  }
+  .countdown{
+    display:inline-flex;align-items:center;gap:8px;
+    margin-top:10px;padding:7px 16px;border-radius:999px;
+    background:rgba(7,20,31,.55);border:1px solid rgba(255,255,255,.08);
+  }
+  .cd-num{
+    font-size:19px;font-weight:700;color:var(--gold);
+    font-variant-numeric:tabular-nums;direction:ltr;letter-spacing:.5px;
+  }
+  .cd-label{font-size:12px;color:var(--muted);font-weight:600}
+
+  ul.prayers{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+  ul.prayers li{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:13px 16px;border-radius:16px;
+    background:rgba(255,255,255,.035);
+    border:1px solid rgba(255,255,255,.06);
+    transition:background .2s,border-color .2s,transform .2s;
+  }
+  ul.prayers li .p-name{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:600}
+  ul.prayers li .dot{width:7px;height:7px;border-radius:50%;background:rgba(157,180,189,.55);flex:0 0 auto}
+  ul.prayers li .p-time{
+    font-size:17px;font-weight:700;color:#dff3f1;
+    font-variant-numeric:tabular-nums;direction:ltr;
+  }
+  ul.prayers li.is-next{
+    background:linear-gradient(90deg,rgba(46,196,182,.20),rgba(46,196,182,.06));
+    border-color:rgba(46,196,182,.55);
+    box-shadow:0 10px 24px -18px rgba(46,196,182,.9);
+  }
+  ul.prayers li.is-next .p-name{color:#fff}
+  ul.prayers li.is-next .p-time{color:var(--turq-soft)}
+  ul.prayers li.is-next .dot{background:var(--turq);box-shadow:0 0 0 4px rgba(46,196,182,.18)}
+  ul.prayers li.is-past{opacity:.55}
+  ul.prayers li.sunrise .p-name{color:var(--muted);font-weight:500;font-size:15px}
+
+  .status{
+    margin-top:14px;font-size:12.5px;text-align:center;color:var(--muted);line-height:1.7;
+    min-height:18px;
+  }
+  .status.warn{
+    color:#ffd9a0;
+    background:rgba(242,193,78,.10);
+    border:1px solid rgba(242,193,78,.28);
+    border-radius:12px;padding:8px 12px;
+  }
+  footer{margin-top:16px;text-align:center;font-size:11.5px;color:rgba(157,180,189,.75);line-height:1.8}
+  footer a{color:var(--turq-soft);text-decoration:none}
+  .loading{opacity:.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="loc">حوش عيسى · البحيرة · مصر</div>
+    <h1>مواقيت الصلاة</h1>
+    <div class="dates">
+      <div id="greg">—</div>
+      <div class="hijri" id="hijri">—</div>
+    </div>
+  </header>
+
+  <section class="next-card">
+    <div class="next-label">الصلاة القادمة</div>
+    <div class="next-name" id="nextName">—</div>
+    <div class="next-time" id="nextTime">--:--</div>
+    <div class="countdown">
+      <span class="cd-num" id="cd">--:--:--</span>
+      <span class="cd-label">متبقي</span>
+    </div>
+  </section>
+
+  <ul class="prayers" id="list"></ul>
+
+  <div class="status" id="status">جارٍ جلب المواقيت…</div>
+
+  <footer>
+    المواقيت من <a href="https://aladhan.com" target="_blank" rel="noopener">Aladhan API</a> · طريقة الهيئة المصرية العامة للمساحة<br>
+    الإحداثيات: 30.9128°N, 30.2913°E
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var LAT = 30.9128, LNG = 30.2913;   // حوش عيسى، البحيرة
+  var METHOD = 5;                     // Egyptian General Authority of Survey
+  var TZ = "Africa/Cairo";
+  var CACHE_KEY = "hosh_essa_prayer_v1";
+
+  // الأسماء العربية للصلوات المعروضة بالترتيب
+  var PRAYERS = [
+    {key:"Fajr",    ar:"الفجر"},
+    {key:"Sunrise", ar:"الشروق"},
+    {key:"Dhuhr",   ar:"الظهر"},
+    {key:"Asr",     ar:"العصر"},
+    {key:"Maghrib", ar:"المغرب"},
+    {key:"Isha",    ar:"العشاء"}
+  ];
+
+  var state = { today:null, tomorrowFajr:null, cachedAt:null, offline:false };
+  var el = {
+    greg: document.getElementById("greg"),
+    hijri: document.getElementById("hijri"),
+    list: document.getElementById("list"),
+    nextName: document.getElementById("nextName"),
+    nextTime: document.getElementById("nextTime"),
+    cd: document.getElementById("cd"),
+    status: document.getElementById("status")
+  };
+
+  function pad(n){ return (n<10?"0":"") + n; }
+
+  // التاريخ المحلي بصيغة DD-MM-YYYY (صيغة Aladhan)
+  function apiDate(d){
+    return pad(d.getDate()) + "-" + pad(d.getMonth()+1) + "-" + d.getFullYear();
+  }
+
+  function cleanTime(t){
+    // بعض الردود تأتي مثل "05:14 (EET)"
+    return String(t||"").split(" ")[0].trim();
+  }
+
+  function toMinutes(hhmm){
+    var p = cleanTime(hhmm).split(":");
+    return parseInt(p[0],10)*60 + parseInt(p[1],10);
+  }
+
+  function fetchTimings(dateStr){
+    var url = "https://api.aladhan.com/v1/timings/" + dateStr +
+      "?latitude=" + LAT + "&longitude=" + LNG +
+      "&method=" + METHOD + "&school=0&timezonestring=" + encodeURIComponent(TZ);
+    return fetch(url, {cache:"no-store"}).then(function(r){
+      if(!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }).then(function(j){
+      if(!j || !j.data || !j.data.timings) throw new Error("رد غير متوقع");
+      return j.data;
+    });
+  }
+
+  function saveCache(){
+    try{
+      localStorage.setItem(CACHE_KEY, JSON.stringify({
+        today: state.today,
+        tomorrowFajr: state.tomorrowFajr,
+        savedAt: Date.now(),
+        dayKey: apiDate(new Date())
+      }));
+    }catch(e){}
+  }
+
+  function loadCache(){
+    try{
+      var raw = localStorage.getItem(CACHE_KEY);
+      if(!raw) return null;
+      return JSON.parse(raw);
+    }catch(e){ return null; }
+  }
+
+  function renderDates(data, fallbackDate){
+    var now = new Date();
+    var gregFmt;
+    try{
+      gregFmt = new Intl.DateTimeFormat("ar-EG", {weekday:"long", day:"numeric", month:"long", year:"numeric"});
+      el.greg.textContent = gregFmt.format(now);
+    }catch(e){
+      el.greg.textContent = now.toLocaleDateString();
+    }
+
+    var hijriTxt = "";
+    if(data && data.date && data.date.hijri){
+      var h = data.date.hijri;
+      var monthAr = (h.month && h.month.ar) ? h.month.ar : (h.month && h.month.en) || "";
+      hijriTxt = h.day + " " + monthAr + " " + h.year + " هـ";
+    }else{
+      try{
+        hijriTxt = new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura",
+          {day:"numeric", month:"long", year:"numeric"}).format(now);
+      }catch(e){ hijriTxt = ""; }
+    }
+    el.hijri.textContent = hijriTxt;
+  }
+
+  function prayerDate(hhmm, base){
+    var m = toMinutes(hhmm);
+    var d = new Date(base.getFullYear(), base.getMonth(), base.getDate(), Math.floor(m/60), m%60, 0, 0);
+    return d;
+  }
+
+  function render(){
+    if(!state.today) return;
+    var timings = state.today.timings;
+    var now = new Date();
+    var base = new Date();
+
+    // ابني قائمة الأوقات مع تواريخها
+    var rows = PRAYERS.map(function(p){
+      var t = cleanTime(timings[p.key]);
+      return {key:p.key, ar:p.ar, time:t, when: prayerDate(t, base)};
+    });
+
+    // الصلاة القادمة: أول وقت لم يفت بعد (الشروق ليس صلاة لكنه يُعرض كعلامة)
+    var nextIdx = -1;
+    for(var i=0;i<rows.length;i++){
+      if(rows[i].when.getTime() > now.getTime()){ nextIdx = i; break; }
+    }
+
+    var nextName, nextWhen, nextTimeTxt;
+    if(nextIdx >= 0){
+      nextName = rows[nextIdx].ar;
+      nextWhen = rows[nextIdx].when;
+      nextTimeTxt = rows[nextIdx].time;
+    }else{
+      // بعد العشاء: القادم هو فجر الغد
+      var fajrTomorrow = state.tomorrowFajr ? cleanTime(state.tomorrowFajr) : cleanTime(timings.Fajr);
+      var tomorrow = new Date(base.getFullYear(), base.getMonth(), base.getDate()+1);
+      nextName = "الفجر";
+      nextWhen = prayerDate(fajrTomorrow, tomorrow);
+      nextTimeTxt = fajrTomorrow;
+    }
+
+    el.nextName.textContent = nextName;
+    el.nextTime.textContent = nextTimeTxt;
+    state.nextWhen = nextWhen;
+
+    // ارسم القائمة
+    var html = "";
+    rows.forEach(function(r, i){
+      var cls = "p-" + r.key.toLowerCase();
+      if(i === nextIdx) cls += " is-next";
+      else if(r.when.getTime() <= now.getTime()) cls += " is-past";
+      if(r.key === "Sunrise") cls += " sunrise";
+      var label = (r.key === "Sunrise") ? r.ar : r.ar;
+      html += '<li class="' + cls + '">' +
+                '<span class="p-name"><span class="dot"></span>' + label + '</span>' +
+                '<span class="p-time">' + r.time + '</span>' +
+              '</li>';
+    });
+    el.list.innerHTML = html;
+
+    tick();
+  }
+
+  function tick(){
+    if(!state.nextWhen) return;
+    var diff = state.nextWhen.getTime() - Date.now();
+    if(diff <= 0){ render(); return; }
+    var total = Math.floor(diff/1000);
+    var h = Math.floor(total/3600), m = Math.floor((total%3600)/60), s = total%60;
+    el.cd.textContent = pad(h) + ":" + pad(m) + ":" + pad(s);
+  }
+
+  function setStatus(txt, warn){
+    el.status.textContent = txt || "";
+    el.status.className = "status" + (warn ? " warn" : "");
+  }
+
+  function renderFromCache(){
+    var c = loadCache();
+    if(!c || !c.today || !c.today.timings){
+      setStatus("لا يوجد اتصال بالإنترنت ولا توجد مواقيت محفوظة. افتح الصفحة مرة واحدة وأنت متصل.", true);
+      el.nextName.textContent = "—";
+      el.nextTime.textContent = "--:--";
+      el.list.innerHTML = "";
+      renderDates(null);
+      return;
+    }
+    state.today = c.today;
+    state.tomorrowFajr = c.tomorrowFajr;
+    renderDates(c.today, null);
+    render();
+    var when = c.savedAt ? new Date(c.savedAt) : null;
+    var stamp = when ? when.toLocaleString("ar-EG", {day:"numeric", month:"long", hour:"2-digit", minute:"2-digit"}) : "";
+    var isToday = (c.dayKey === apiDate(new Date()));
+    setStatus((isToday ? "بدون إنترنت — تُعرض المواقيت المحفوظة" : "بدون إنترنت — هذه مواقيت يوم " + stamp + " وليست مواقيت اليوم") +
+              (stamp ? " (آخر تحديث: " + stamp + ")" : ""), true);
+  }
+
+  function load(){
+    var today = new Date();
+    var tomorrow = new Date(today.getFullYear(), today.getMonth(), today.getDate()+1);
+    setStatus("جارٍ جلب المواقيت…");
+
+    Promise.all([
+      fetchTimings(apiDate(today)),
+      fetchTimings(apiDate(tomorrow)).catch(function(){ return null; })
+    ]).then(function(res){
+      var t = res[0];
+      state.today = t;
+      state.tomorrowFajr = (res[1] && res[1].timings) ? res[1].timings.Fajr : null;
+      renderDates(t);
+      render();
+      saveCache();
+      var methodName = (t.meta && t.meta.method && t.meta.method.name) ? t.meta.method.name : "";
+      setStatus("تم التحديث " + new Date().toLocaleTimeString("ar-EG", {hour:"2-digit", minute:"2-digit"}) +
+                (methodName ? " · " + "طريقة الهيئة المصرية العامة للمساحة" : ""), false);
+    }).catch(function(err){
+      renderFromCache();
+    });
+  }
+
+  // إعادة الحساب كل ثانية للعدّاد
+  setInterval(tick, 1000);
+  // تحديث تلقائي عند تغيّر اليوم أو رجوع الصفحة للواجهة
+  var loadedDay = apiDate(new Date());
+  setInterval(function(){
+    if(apiDate(new Date()) !== loadedDay){ loadedDay = apiDate(new Date()); load(); }
+  }, 60000);
+  document.addEventListener("visibilitychange", function(){
+    if(document.visibilityState === "visible"){
+      if(apiDate(new Date()) !== loadedDay){ loadedDay = apiDate(new Date()); load(); }
+      else { tick(); }
+    }
+  });
+
+  // ابدأ: اعرض المحفوظ فورًا لو موجود، ثم حدّث من الشبكة
+  var cached = loadCache();
+  if(cached && cached.today){
+    state.today = cached.today;
+    state.tomorrowFajr = cached.tomorrowFajr;
+    renderDates(cached.today);
+    render();
+  }
+  load();
+})();
+</script>
+</body>
+</html>
